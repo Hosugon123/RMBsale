@@ -161,7 +161,25 @@ async function bumpSequence(
 }
 
 const inputPath = resolve(process.argv[2] ?? "data/db-snapshot.json");
-const snapshot = JSON.parse(readFileSync(inputPath, "utf8")) as DbSnapshot;
+const parsed: unknown = JSON.parse(readFileSync(inputPath, "utf8"));
+const requiredTables = [
+  "users", "holders", "accounts", "customers", "channels", "purchases",
+  "rmbLots", "sales", "saleAllocations", "settlements", "transfers",
+  "ledger", "specialClients", "specialClientWalletEntries"
+] as const satisfies readonly (keyof DbSnapshot)[];
+if (!parsed || typeof parsed !== "object" || !("exportedAt" in parsed) ||
+    typeof parsed.exportedAt !== "string" || !Number.isFinite(Date.parse(parsed.exportedAt))) {
+  throw new Error("Invalid database snapshot metadata.");
+}
+const records = parsed as Record<string, unknown>;
+const missingTables = requiredTables.filter((table) => !Array.isArray(records[table]));
+if (missingTables.length > 0 || (records.users as unknown[]).length === 0) {
+  throw new Error(
+    "Invalid or incomplete database snapshot. Use db:export-snapshot format with at least one user. " +
+    `Missing or invalid tables: ${missingTables.join(", ") || "none"}.`
+  );
+}
+const snapshot = parsed as DbSnapshot;
 const db = getDb();
 
 await db.transaction(async (tx) => {
