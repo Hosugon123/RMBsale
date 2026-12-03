@@ -44,6 +44,9 @@ type DbSnapshot = {
   customers?: { id: number; name: string; receivableTwd: string; isActive: boolean }[];
   channels?: { id: number; name: string; isActive: boolean }[];
   purchases?: {
+    deletedAt?: string | null;
+    deletedBy?: number | null;
+    deleteReason?: string | null;
     id: number;
     channelId: number;
     paymentAccountId?: number;
@@ -68,6 +71,9 @@ type DbSnapshot = {
     createdAt: string;
   }[];
   sales?: {
+    deletedAt?: string | null;
+    deletedBy?: number | null;
+    deleteReason?: string | null;
     id: number;
     customerId: number;
     rmbAccountId: number;
@@ -90,6 +96,9 @@ type DbSnapshot = {
     createdAt: string;
   }[];
   settlements?: {
+    deletedAt?: string | null;
+    deletedBy?: number | null;
+    deleteReason?: string | null;
     id: number;
     customerId: number;
     accountId: number;
@@ -100,6 +109,9 @@ type DbSnapshot = {
     createdAt: string;
   }[];
   transfers?: {
+    deletedAt?: string | null;
+    deletedBy?: number | null;
+    deleteReason?: string | null;
     id: number;
     fromAccountId: number;
     toAccountId: number;
@@ -118,6 +130,9 @@ type DbSnapshot = {
     reversedAt?: string | null;
   }>;
   ledger?: {
+    deletedAt?: string | null;
+    deletedBy?: number | null;
+    deleteReason?: string | null;
     id: number;
     createdAt: string;
     entryType: string;
@@ -245,6 +260,9 @@ await db.transaction(async (tx) => {
       twdCost: row.twdCost,
       paymentStatus: row.paymentStatus === "paid" ? "paid" : "unpaid",
       status: row.status === "reversed" ? "reversed" : "active",
+      deletedAt: row.deletedAt ? new Date(row.deletedAt) : null,
+      deletedBy: row.deletedBy ?? null,
+      deleteReason: row.deleteReason ?? null,
       operatorId: row.operatorId,
       createdAt: new Date(row.createdAt)
     });
@@ -282,6 +300,9 @@ await db.transaction(async (tx) => {
       profitTwd: row.profitTwd,
       settlementStatus,
       status: row.status === "reversed" ? "reversed" : "active",
+      deletedAt: row.deletedAt ? new Date(row.deletedAt) : null,
+      deletedBy: row.deletedBy ?? null,
+      deleteReason: row.deleteReason ?? null,
       operatorId: row.operatorId,
       createdAt: new Date(row.createdAt)
     });
@@ -308,6 +329,9 @@ await db.transaction(async (tx) => {
       amountTwd: row.amountTwd,
       note: row.note,
       status: row.status,
+      deletedAt: row.deletedAt ? new Date(row.deletedAt) : null,
+      deletedBy: row.deletedBy ?? null,
+      deleteReason: row.deleteReason ?? null,
       operatorId: row.operatorId,
       createdAt: new Date(row.createdAt)
     });
@@ -322,6 +346,9 @@ await db.transaction(async (tx) => {
       amount: row.amount,
       note: row.note,
       status: row.status,
+      deletedAt: row.deletedAt ? new Date(row.deletedAt) : null,
+      deletedBy: row.deletedBy ?? null,
+      deleteReason: row.deleteReason ?? null,
       operatorId: row.operatorId,
       createdAt: new Date(row.createdAt)
     });
@@ -343,6 +370,9 @@ await db.transaction(async (tx) => {
       balanceAfter: row.balanceAfter ?? null,
       description: row.description,
       isReversal: row.isReversal ?? false,
+      deletedAt: row.deletedAt ? new Date(row.deletedAt) : null,
+      deletedBy: row.deletedBy ?? null,
+      deleteReason: row.deleteReason ?? null,
       reversesLedgerId: row.reversesLedgerId ?? null,
       operatorId: row.operatorId,
       createdAt: new Date(row.createdAt)

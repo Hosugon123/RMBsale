@@ -102,6 +102,9 @@ const snapshot = {
     twdCost: String(row.twdCost),
     paymentStatus: row.paymentStatus,
     status: row.status,
+    deletedAt: row.deletedAt?.toISOString() ?? null,
+    deletedBy: row.deletedBy,
+    deleteReason: row.deleteReason,
     operatorId: row.operatorId,
     createdAt: row.createdAt.toISOString()
   })),
@@ -127,6 +130,9 @@ const snapshot = {
     profitTwd: String(row.profitTwd),
     settlementStatus: row.settlementStatus,
     status: row.status,
+    deletedAt: row.deletedAt?.toISOString() ?? null,
+    deletedBy: row.deletedBy,
+    deleteReason: row.deleteReason,
     operatorId: row.operatorId,
     createdAt: row.createdAt.toISOString()
   })),
@@ -145,6 +151,9 @@ const snapshot = {
     amountTwd: String(row.amountTwd),
     note: row.note,
     status: row.status,
+    deletedAt: row.deletedAt?.toISOString() ?? null,
+    deletedBy: row.deletedBy,
+    deleteReason: row.deleteReason,
     operatorId: row.operatorId,
     createdAt: row.createdAt.toISOString()
   })),
@@ -155,6 +164,9 @@ const snapshot = {
     amount: String(row.amount),
     note: row.note,
     status: row.status,
+    deletedAt: row.deletedAt?.toISOString() ?? null,
+    deletedBy: row.deletedBy,
+    deleteReason: row.deleteReason,
     operatorId: row.operatorId,
     createdAt: row.createdAt.toISOString()
   })),
@@ -193,6 +205,9 @@ const snapshot = {
     balanceBefore: row.balanceBefore != null ? String(row.balanceBefore) : undefined,
     balanceAfter: row.balanceAfter != null ? String(row.balanceAfter) : undefined,
     isReversal: row.isReversal,
+    deletedAt: row.deletedAt?.toISOString() ?? null,
+    deletedBy: row.deletedBy,
+    deleteReason: row.deleteReason,
     reversesLedgerId: row.reversesLedgerId ?? undefined,
     operatorId: row.operatorId
   }))
